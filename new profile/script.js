@@ -692,8 +692,11 @@
   // =========================================================================
   // 10. DATA BINDING & SERVER SYNC
   // =========================================================================
+  let currentDisplayData = FALLBACK_PROFILE;
+
   function renderAllData(data) {
     if (!data) return;
+    currentDisplayData = data;
 
     const p = data.personal || {};
 
@@ -986,13 +989,13 @@
     const container = document.getElementById('projectsGridContainer');
     if (!container) return;
 
-    container.innerHTML = projects.map(proj => {
+    container.innerHTML = projects.map((proj, idx) => {
       const tags = Array.isArray(proj.tags) ? proj.tags : [];
       const catClass = proj.category === 'AI / HPC' ? 'hpc-pill' : (proj.category === 'Algorithms' ? 'algo-pill' : 'systems-pill');
       const primaryUrl = proj.githubUrl || proj.liveUrl || '';
       const primaryLabel = proj.githubUrl ? 'View Source Implementation' : 'View Project';
       return `
-        <article class="modern-project-card spotlight-card reveal" data-category="${escapeHtml(proj.category || 'Systems')}">
+        <article class="modern-project-card spotlight-card reveal" data-category="${escapeHtml(proj.category || 'Systems')}" data-item-type="project" data-item-index="${idx}">
           ${getProjectMediaHtml(proj)}
           <div class="project-card-body">
             <div class="project-badge-bar">
@@ -1025,8 +1028,8 @@
     const container = document.getElementById('publicationsGridContainer');
     if (!container) return;
 
-    container.innerHTML = publications.map(pub => `
-      <div class="paper-card spotlight-card reveal">
+    container.innerHTML = publications.map((pub, idx) => `
+      <div class="paper-card spotlight-card reveal" data-item-type="pub" data-item-index="${idx}">
         <div class="paper-top-badge">
           <span class="pulse-emerald"></span>
           <span>${escapeHtml(pub.type || 'Conference Paper')} · ${escapeHtml(pub.badge || 'In Proceedings')} (${escapeHtml(pub.year || '2026')})</span>
@@ -1097,10 +1100,10 @@
       updateSliderButtons('certListContainer', 'certSliderPrev', 'certSliderNext');
       return;
     }
-    container.innerHTML = certs.map(c => {
+    container.innerHTML = certs.map((c, idx) => {
       const imgUrl = resolveImagePath(c.image || 'image/research.jpg');
       return `
-        <article class="modern-project-card spotlight-card reveal">
+        <article class="modern-project-card spotlight-card reveal" data-item-type="cert" data-item-index="${idx}">
           <div class="project-media-box">
             <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(c.name || 'Certificate')}" onerror="this.src='image/research.jpg'" />
             <span class="media-type-badge">VERIFIED</span>
@@ -1168,6 +1171,175 @@
         </a>
       `).join('');
     }
+  }
+
+  function initDetailModal() {
+    const modal = document.getElementById('itemDetailModal');
+    const closeBtn = document.getElementById('detailModalClose');
+    const mediaEl = document.getElementById('detailModalMedia');
+    const badgeEl = document.getElementById('detailModalBadge');
+    const titleEl = document.getElementById('detailModalTitle');
+    const metaEl = document.getElementById('detailModalMeta');
+    const abstractEl = document.getElementById('detailModalAbstract');
+    const resultBox = document.getElementById('detailModalResultBox');
+    const resultEl = document.getElementById('detailModalResult');
+    const tagsEl = document.getElementById('detailModalTags');
+    const actionsEl = document.getElementById('detailModalActions');
+    if (!modal) return;
+
+    const closeModal = () => {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+      if (mediaEl) {
+        mediaEl.innerHTML = '';
+        mediaEl.hidden = true;
+      }
+    };
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !modal.hidden) closeModal();
+    });
+
+    const openItem = (type, idx) => {
+      if (type === 'project') {
+        const list = (currentDisplayData && currentDisplayData.projects) || [];
+        const proj = list[idx];
+        if (!proj) return;
+
+        if (mediaEl) {
+          const videoUrl = (proj.videoUrl || '').trim();
+          const coverImg = resolveImagePath(proj.image || 'image/research.jpg');
+          let embedSrc = '';
+          if (videoUrl.includes('youtube.com/watch?v=')) {
+            embedSrc = `https://www.youtube.com/embed/${videoUrl.split('v=')[1].split('&')[0]}`;
+          } else if (videoUrl.includes('youtu.be/')) {
+            embedSrc = `https://www.youtube.com/embed/${videoUrl.split('youtu.be/')[1].split('?')[0]}`;
+          } else if (videoUrl.includes('vimeo.com/')) {
+            embedSrc = `https://player.vimeo.com/video/${videoUrl.split('vimeo.com/')[1].split('?')[0]}`;
+          }
+
+          if (embedSrc) {
+            mediaEl.innerHTML = `<iframe src="${escapeHtml(embedSrc)}" title="${escapeHtml(proj.title || '')}" allowfullscreen></iframe>`;
+          } else if (videoUrl) {
+            mediaEl.innerHTML = `<video src="${escapeHtml(videoUrl)}" poster="${escapeHtml(coverImg)}" controls playsinline></video>`;
+          } else {
+            mediaEl.innerHTML = `<img src="${escapeHtml(coverImg)}" alt="${escapeHtml(proj.title || '')}" onerror="this.src='image/research.jpg'" />`;
+          }
+          mediaEl.hidden = false;
+        }
+
+        if (badgeEl) badgeEl.textContent = proj.category || 'Project';
+        if (titleEl) titleEl.textContent = proj.title || '';
+        if (metaEl) metaEl.hidden = true;
+        if (abstractEl) abstractEl.textContent = proj.description || '';
+
+        if (resultBox && resultEl) {
+          if (proj.result) {
+            resultEl.textContent = proj.result;
+            resultBox.hidden = false;
+          } else {
+            resultBox.hidden = true;
+          }
+        }
+
+        if (tagsEl) {
+          const tags = Array.isArray(proj.tags) ? proj.tags : [];
+          tagsEl.innerHTML = tags.map(t => `<span class="proj-tag">${escapeHtml(t)}</span>`).join('');
+        }
+
+        if (actionsEl) {
+          const btns = [];
+          if (proj.githubUrl) {
+            btns.push(`<a href="${escapeHtml(proj.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">Source Code ↗</a>`);
+          }
+          if (proj.liveUrl && proj.liveUrl !== proj.githubUrl && proj.liveUrl !== 'https://github.com') {
+            btns.push(`<a href="${escapeHtml(proj.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">Live Demo ↗</a>`);
+          }
+          actionsEl.innerHTML = btns.join('');
+        }
+      } else if (type === 'cert') {
+        const list = (currentDisplayData && currentDisplayData.certifications) || [];
+        const cert = list[idx];
+        if (!cert) return;
+
+        if (mediaEl) {
+          const imgUrl = resolveImagePath(cert.image || 'image/research.jpg');
+          mediaEl.innerHTML = `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(cert.name || '')}" onerror="this.src='image/research.jpg'" />`;
+          mediaEl.hidden = false;
+        }
+        if (badgeEl) badgeEl.textContent = cert.date ? `Certificate · ${cert.date}` : 'Certificate';
+        if (titleEl) titleEl.textContent = cert.name || '';
+        if (metaEl) {
+          metaEl.textContent = cert.issuer || '';
+          metaEl.hidden = !cert.issuer;
+        }
+        if (abstractEl) {
+          abstractEl.textContent = cert.description || `Verified credential issued by ${cert.issuer || 'the certifying authority'}${cert.date ? ` (${cert.date})` : ''}.`;
+        }
+        if (resultBox) resultBox.hidden = true;
+        if (tagsEl) tagsEl.innerHTML = '';
+        if (actionsEl) {
+          actionsEl.innerHTML = cert.url
+            ? `<a href="${escapeHtml(cert.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">Verify Credential ↗</a>`
+            : '';
+        }
+      } else if (type === 'pub') {
+        const list = (currentDisplayData && currentDisplayData.publications) || [];
+        const pub = list[idx];
+        if (!pub) return;
+
+        if (mediaEl) {
+          mediaEl.innerHTML = '';
+          mediaEl.hidden = true;
+        }
+        if (badgeEl) badgeEl.textContent = `${pub.type || 'Paper'} · ${pub.year || '2026'}`;
+        if (titleEl) titleEl.textContent = pub.title || '';
+        if (metaEl) {
+          metaEl.textContent = [pub.authors, pub.venue].filter(Boolean).join(' — ');
+          metaEl.hidden = false;
+        }
+        if (abstractEl) abstractEl.textContent = pub.abstract || '';
+        if (resultBox && resultEl) {
+          if (pub.result) {
+            resultEl.textContent = pub.result;
+            resultBox.hidden = false;
+          } else {
+            resultBox.hidden = true;
+          }
+        }
+        if (tagsEl) tagsEl.innerHTML = '';
+        if (actionsEl) {
+          const btns = [];
+          if (pub.codeUrl) {
+            btns.push(`<a href="${escapeHtml(pub.codeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">Source Code ↗</a>`);
+          }
+          if (pub.paperUrl) {
+            btns.push(`<a href="${escapeHtml(pub.paperUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">Read Paper ↗</a>`);
+          }
+          actionsEl.innerHTML = btns.join('');
+        }
+      }
+
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    };
+
+    ['projectsGridContainer', 'certListContainer', 'publicationsGridContainer'].forEach(containerId => {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.addEventListener('click', e => {
+        if (e.target.closest('a, button, video, iframe')) return;
+        const card = e.target.closest('[data-item-type][data-item-index]');
+        if (!card) return;
+        const type = card.getAttribute('data-item-type');
+        const idx = parseInt(card.getAttribute('data-item-index'), 10);
+        if (!isNaN(idx)) openItem(type, idx);
+      });
+    });
   }
 
   function escapeHtml(str) {
@@ -1238,6 +1410,7 @@
     initSkillDetails();
     initProjectFilters();
     initProjectSlider();
+    initDetailModal();
     initScrollReveal();
     loadData();
   });

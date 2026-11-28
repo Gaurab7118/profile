@@ -831,6 +831,7 @@ function populateProjectsManager() {
     setValue('projModalGitHub', project ? project.githubUrl : '');
     setValue('projModalImage', project ? project.image : '');
     setValue('projModalVideo', project ? (project.videoUrl || '') : '');
+    setValue('projModalResult', project ? (project.result || '') : '');
     updateImagePreview('projModalImagePreview', project ? project.image : 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80');
 
     const featuredCheck = document.getElementById('projModalFeatured');
@@ -907,6 +908,7 @@ function populateProjectsManager() {
         githubUrl: getValue('projModalGitHub'),
         image: getValue('projModalImage') || 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
         videoUrl: getValue('projModalVideo').trim(),
+        result: getValue('projModalResult').trim(),
         featured: document.getElementById('projModalFeatured') ? document.getElementById('projModalFeatured').checked : true
       };
 
@@ -1066,6 +1068,11 @@ function populatePublicationsManager() {
           <div class="form-group" style="grid-column: 1 / -1;">
             <label class="form-label">Abstract / Summary Description</label>
             <textarea class="form-textarea" rows="3" data-pub-idx="${idx}" data-field="abstract" placeholder="Brief summary of research contribution, methodology, and empirical findings...">${escapeHtml(pub.abstract || '')}</textarea>
+          </div>
+
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label class="form-label">Key Results / Findings (Optional)</label>
+            <textarea class="form-textarea" style="min-height: 70px;" data-pub-idx="${idx}" data-field="result" placeholder="e.g. Reduced p99 tail latency by 42% across 3 geo-distributed regions...">${escapeHtml(pub.result || '')}</textarea>
           </div>
         </div>
       </div>
@@ -1321,6 +1328,10 @@ function populateCertificationsManager() {
           <div class="form-group">
             <label class="form-label">Certificate Image URL (Optional)</label>
             <input type="text" class="form-input" value="${escapeHtml(c.image || '')}" data-cert-idx="${idx}" data-field="image" placeholder="image/cert.jpg or image URL" />
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label class="form-label">Details / Summary (Optional)</label>
+            <textarea class="form-textarea" style="min-height: 70px;" data-cert-idx="${idx}" data-field="description" placeholder="Details, score/percentile, or skills covered...">${escapeHtml(c.description || '')}</textarea>
           </div>
           <div class="form-group">
             <label class="form-label">Year / Date</label>

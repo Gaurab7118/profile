@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261127" />
+  <link rel="stylesheet" href="style.css?v=20261128" />
 </head>
 <body data-theme="dark" data-font="space-grotesk">
   <!-- Scroll Progress Indicator -->
@@ -766,6 +766,31 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261127"></script>
+  <!-- Detail Popup Modal for Projects, Certificates & Research Papers -->
+  <div class="detail-modal-overlay" id="itemDetailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle" hidden>
+    <div class="detail-modal-card">
+      <button type="button" class="detail-modal-close" id="detailModalClose" aria-label="Close details">✕</button>
+      <div class="detail-modal-media" id="detailModalMedia" hidden></div>
+      <div class="detail-modal-body">
+        <div class="detail-modal-top">
+          <span class="cat-pill systems-pill" id="detailModalBadge"></span>
+        </div>
+        <h3 class="detail-modal-title" id="detailModalTitle"></h3>
+        <p class="detail-modal-meta" id="detailModalMeta" hidden></p>
+        <div class="detail-modal-section">
+          <span class="cell-label">Abstract &amp; Details</span>
+          <p class="detail-modal-abstract" id="detailModalAbstract"></p>
+        </div>
+        <div class="detail-modal-result" id="detailModalResultBox" hidden>
+          <span class="cell-label">Results &amp; Outcomes</span>
+          <p class="detail-modal-abstract" id="detailModalResult"></p>
+        </div>
+        <div class="proj-tags-list" id="detailModalTags"></div>
+        <div class="detail-modal-actions" id="detailModalActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=20261128"></script>
 </body>
 </html>

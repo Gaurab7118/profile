@@ -992,6 +992,7 @@
     container.innerHTML = projects.map((proj, idx) => {
       const tags = Array.isArray(proj.tags) ? proj.tags : [];
       const catClass = proj.category === 'AI / HPC' ? 'hpc-pill' : (proj.category === 'Algorithms' ? 'algo-pill' : 'systems-pill');
+      const showSource = proj.showSource !== false;
       const primaryUrl = proj.githubUrl || proj.liveUrl || '';
       const primaryLabel = proj.githubUrl ? 'View Source Implementation' : 'View Project';
       return `
@@ -1006,7 +1007,7 @@
             <div class="proj-tags-list">
               ${tags.map(t => `<span class="proj-tag">${escapeHtml(t)}</span>`).join('')}
             </div>
-            ${primaryUrl ? `
+            ${showSource && primaryUrl ? `
               <div class="project-card-footer">
                 <a href="${escapeHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer" class="project-note-link">
                   <span>${primaryLabel}</span>
@@ -1183,6 +1184,8 @@
     const abstractEl = document.getElementById('detailModalAbstract');
     const resultBox = document.getElementById('detailModalResultBox');
     const resultEl = document.getElementById('detailModalResult');
+    const snapsBox = document.getElementById('detailModalSnapsBox');
+    const snapsGrid = document.getElementById('detailModalSnapsGrid');
     const tagsEl = document.getElementById('detailModalTags');
     const actionsEl = document.getElementById('detailModalActions');
     if (!modal) return;
@@ -1235,7 +1238,7 @@
         if (badgeEl) badgeEl.textContent = proj.category || 'Project';
         if (titleEl) titleEl.textContent = proj.title || '';
         if (metaEl) metaEl.hidden = true;
-        if (abstractEl) abstractEl.textContent = proj.description || '';
+        if (abstractEl) abstractEl.textContent = proj.abstract || proj.description || '';
 
         if (resultBox && resultEl) {
           if (proj.result) {
@@ -1246,6 +1249,20 @@
           }
         }
 
+        if (snapsBox && snapsGrid) {
+          const snaps = Array.isArray(proj.resultImages) ? proj.resultImages.filter(Boolean) : [];
+          if (snaps.length > 0) {
+            snapsGrid.innerHTML = snaps.map((s, sIdx) => {
+              const imgSrc = resolveImagePath(s);
+              return `<a href="${escapeHtml(imgSrc)}" target="_blank" rel="noopener noreferrer" class="detail-modal-snap-link" title="Open Snapshot ${sIdx + 1}"><img src="${escapeHtml(imgSrc)}" alt="Result Snapshot ${sIdx + 1}" /></a>`;
+            }).join('');
+            snapsBox.hidden = false;
+          } else {
+            snapsGrid.innerHTML = '';
+            snapsBox.hidden = true;
+          }
+        }
+
         if (tagsEl) {
           const tags = Array.isArray(proj.tags) ? proj.tags : [];
           tagsEl.innerHTML = tags.map(t => `<span class="proj-tag">${escapeHtml(t)}</span>`).join('');
@@ -1253,7 +1270,7 @@
 
         if (actionsEl) {
           const btns = [];
-          if (proj.githubUrl) {
+          if (proj.showSource !== false && proj.githubUrl) {
             btns.push(`<a href="${escapeHtml(proj.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">Source Code ↗</a>`);
           }
           if (proj.liveUrl && proj.liveUrl !== proj.githubUrl && proj.liveUrl !== 'https://github.com') {
@@ -1281,6 +1298,7 @@
           abstractEl.textContent = cert.description || `Verified credential issued by ${cert.issuer || 'the certifying authority'}${cert.date ? ` (${cert.date})` : ''}.`;
         }
         if (resultBox) resultBox.hidden = true;
+        if (snapsBox) snapsBox.hidden = true;
         if (tagsEl) tagsEl.innerHTML = '';
         if (actionsEl) {
           actionsEl.innerHTML = cert.url
@@ -1311,6 +1329,7 @@
             resultBox.hidden = true;
           }
         }
+        if (snapsBox) snapsBox.hidden = true;
         if (tagsEl) tagsEl.innerHTML = '';
         if (actionsEl) {
           const btns = [];

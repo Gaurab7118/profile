@@ -605,8 +605,13 @@
           </div>
 
           <div class="form-group col-span-2">
-            <label class="form-label">Description *</label>
-            <textarea id="projModalDesc" class="form-textarea" placeholder="Explain what problem it solves and key features..." required></textarea>
+            <label class="form-label">Short Card Description * (shown on main page card)</label>
+            <textarea id="projModalDesc" class="form-textarea" style="min-height: 75px;" placeholder="Short 1-2 line summary shown on the project card..." required></textarea>
+          </div>
+
+          <div class="form-group col-span-2">
+            <label class="form-label">Detailed Abstract (shown in popup modal)</label>
+            <textarea id="projModalAbstract" class="form-textarea" style="min-height: 115px;" placeholder="Structured problem statement, architecture, methodology, and implementation details shown when clicked..."></textarea>
           </div>
 
           <div class="form-group">
@@ -650,9 +655,27 @@
             <textarea id="projModalResult" class="form-textarea" style="min-height: 75px;" placeholder="e.g. Achieved 3.8x speedup over baseline CPU execution, 142k ops/sec throughput..."></textarea>
           </div>
 
-          <div class="form-group col-span-2" style="flex-direction: row; align-items: center; gap: 10px;">
-            <input type="checkbox" id="projModalFeatured" style="width: 18px; height: 18px;" checked />
-            <label for="projModalFeatured" class="form-label" style="cursor: pointer; margin: 0;">Show in Featured Projects</label>
+          <div class="form-group col-span-2">
+            <label class="form-label">Extra Result Snapshots / Screenshots (Optional — one image URL per line)</label>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+              <label class="btn-admin btn-admin-secondary btn-admin-sm" style="cursor: pointer;">
+                + Upload Result Snapshot(s)
+                <input type="file" id="projModalResultImgFile" accept="image/*" multiple style="display: none;" />
+              </label>
+            </div>
+            <textarea id="projModalResultImages" class="form-textarea" style="min-height: 70px; font-size: 0.82rem;" placeholder="Paste one image URL or path per line (e.g. image/result1.png)"></textarea>
+            <div id="projModalResultSnapsPreview" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;"></div>
+          </div>
+
+          <div class="form-group col-span-2" style="display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 22px;">
+            <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="checkbox" id="projModalFeatured" style="width: 18px; height: 18px;" checked />
+              <span class="form-label" style="margin: 0;">Show in Featured Projects</span>
+            </label>
+            <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="checkbox" id="projModalShowSource" style="width: 18px; height: 18px;" checked />
+              <span class="form-label" style="margin: 0;">Enable "View Source Implementation" Button</span>
+            </label>
           </div>
         </div>
 

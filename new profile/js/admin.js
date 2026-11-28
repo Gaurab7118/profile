@@ -814,6 +814,17 @@ function populateProjectsManager() {
 
   render();
 
+  function renderResultSnapsPreview() {
+    const previewWrap = document.getElementById('projModalResultSnapsPreview');
+    if (!previewWrap) return;
+    const urls = getValue('projModalResultImages').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    previewWrap.innerHTML = urls.map((u, idx) => `
+      <div style="position: relative; width: 76px; height: 54px; border: 1px solid var(--admin-border); overflow: hidden; border-radius: 2px;">
+        <img src="${escapeHtml(u)}" alt="Snapshot ${idx + 1}" style="width: 100%; height: 100%; object-fit: cover;" />
+      </div>
+    `).join('');
+  }
+
   function openProjectModal(id = null) {
     currentProjectEditId = id;
     if (modal) modal.classList.add('open');
@@ -826,16 +837,22 @@ function populateProjectsManager() {
     setValue('projModalTitle', project ? project.title : '');
     setValue('projModalCategory', project ? project.category : '');
     setValue('projModalDesc', project ? project.description : '');
+    setValue('projModalAbstract', project ? (project.abstract || '') : '');
     setValue('projModalTags', project ? (project.tags || []).join(', ') : '');
     setValue('projModalLive', project ? project.liveUrl : '');
     setValue('projModalGitHub', project ? project.githubUrl : '');
     setValue('projModalImage', project ? project.image : '');
     setValue('projModalVideo', project ? (project.videoUrl || '') : '');
     setValue('projModalResult', project ? (project.result || '') : '');
+    setValue('projModalResultImages', project && Array.isArray(project.resultImages) ? project.resultImages.join('\n') : '');
+    renderResultSnapsPreview();
     updateImagePreview('projModalImagePreview', project ? project.image : 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80');
 
     const featuredCheck = document.getElementById('projModalFeatured');
     if (featuredCheck) featuredCheck.checked = project ? Boolean(project.featured) : true;
+
+    const showSourceCheck = document.getElementById('projModalShowSource');
+    if (showSourceCheck) showSourceCheck.checked = project ? (project.showSource !== false) : true;
   }
 
   if (newBtn) {
@@ -894,6 +911,33 @@ function populateProjectsManager() {
     });
   }
 
+  const projResultImagesInput = document.getElementById('projModalResultImages');
+  if (projResultImagesInput) {
+    projResultImagesInput.addEventListener('input', renderResultSnapsPreview);
+  }
+
+  const projResultImgFile = document.getElementById('projModalResultImgFile');
+  if (projResultImgFile) {
+    projResultImgFile.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+      showToast('Uploading result snapshot(s)...', 'info');
+      const existing = getValue('projModalResultImages').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      for (const file of files) {
+        try {
+          const res = await uploadImageFile(file, 'project', file.name);
+          existing.push(res.url);
+        } catch (err) {
+          console.error('Result snapshot upload error:', err);
+        }
+      }
+      setValue('projModalResultImages', existing.join('\n'));
+      renderResultSnapsPreview();
+      projResultImgFile.value = '';
+      showToast('Result snapshot(s) added!');
+    });
+  }
+
   // Save Project Form Submit
   if (form) {
     form.addEventListener('submit', async (e) => {
@@ -903,12 +947,15 @@ function populateProjectsManager() {
         title: getValue('projModalTitle'),
         category: getValue('projModalCategory'),
         description: getValue('projModalDesc'),
+        abstract: getValue('projModalAbstract').trim(),
         tags: getValue('projModalTags').split(',').map(t => t.trim()).filter(Boolean),
         liveUrl: getValue('projModalLive'),
         githubUrl: getValue('projModalGitHub'),
         image: getValue('projModalImage') || 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
         videoUrl: getValue('projModalVideo').trim(),
         result: getValue('projModalResult').trim(),
+        resultImages: getValue('projModalResultImages').split(/\r?\n/).map(s => s.trim()).filter(Boolean),
+        showSource: document.getElementById('projModalShowSource') ? document.getElementById('projModalShowSource').checked : true,
         featured: document.getElementById('projModalFeatured') ? document.getElementById('projModalFeatured').checked : true
       };
 

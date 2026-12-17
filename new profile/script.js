@@ -107,14 +107,15 @@
     publications: [
       {
         id: "pub-1",
-        title: "Optimizing Consensus and Tail Latency in Geographically Distributed Raft Clusters",
-        authors: "Gaurab Samadder, Research Collaborators",
-        venue: "IEEE / ACM Conference on High Performance Computing & Distributed Systems",
+        title: "Interpretable 3-Class Histopathology Classification: A Study to the Novel Dual-Branch Fusion Architecture (FusionEffNetCNN) for Breast Cancer",
+        authors: "Krishna Kumar Jha, Gaurab Samadder, Swagata Sinha, Prasanta Mazumder, Biplab Kanti Das, Laboni Nayak",
+        venue: "2026 IEEE International Conference on Big Data Analytics in Bioinformatics (DABCon)",
         year: "2026",
         type: "Conference Paper",
-        badge: "Accepted / In Proceedings",
-        abstract: "Investigating pipelined log replication, asynchronous quorum acknowledgments, and low-latency transport primitives to reduce tail latencies in distributed storage engines across wide-area network topologies.",
-        codeUrl: "https://github.com"
+        badge: "Published / IEEE DABCon 2026",
+        tags: ["IEEE DABCon 2026", "FusionEffNetCNN", "Grad-CAM (XAI)", "Histopathology"],
+        abstract: "The automatic classification of histopathology images into Normal, Benign and Malignant is essential for speeding up cancer diagnosis. This study compares six deep learning architectures across two paradigms: two-stage hierarchical classification (ViT, Swin Transformer) and direct 3-class classification (ResNet50 with a clinical biomarker branch, DenseNet121, FusionCNNResNet, and FusionEffNetCNN). The proposed FusionEffNetCNN combines an EfficientNet-B0 global feature backbone with a custom local-texture CNN and Grad-CAM visual diagnostic heatmaps for clinical interpretability.",
+        result: "• FusionEffNetCNN (3-Class Fusion): 91% accuracy (top performer, balanced F1-score with early stopping and L2 weight decay)\n• DenseNet121 (3-Class CNN): 90% accuracy (94% recall on Normal class)\n• ResNet50 + Biomarker Branch (3-Class CNN): 89% accuracy\n• Swin Transformer (Hierarchical): 88% weighted accuracy | ViT: 87% weighted accuracy\n• Grad-CAM heatmaps validated accurate tumor localization for clinical interpretability."
       }
     ],
     experiences: [
@@ -1029,7 +1030,11 @@
     const container = document.getElementById('publicationsGridContainer');
     if (!container) return;
 
-    container.innerHTML = publications.map((pub, idx) => `
+    container.innerHTML = publications.map((pub, idx) => {
+      const pubTags = Array.isArray(pub.tags) && pub.tags.length > 0
+        ? pub.tags
+        : ['Peer-Reviewed', pub.venue && pub.venue.includes('DABCon') ? 'IEEE DABCon 2026' : 'Research Paper'];
+      return `
       <div class="paper-card spotlight-card reveal" data-item-type="pub" data-item-index="${idx}">
         <div class="paper-top-badge">
           <span class="pulse-emerald"></span>
@@ -1046,11 +1051,11 @@
         <div class="paper-footer-actions">
           ${pub.codeUrl ? `<a href="${escapeHtml(pub.codeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">Source Code ↗</a>` : ''}
           ${pub.paperUrl ? `<a href="${escapeHtml(pub.paperUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">Read Paper ↗</a>` : ''}
-          <span class="meta-tag">Peer-Reviewed</span>
-          <span class="meta-tag">Raft Consensus</span>
+          ${pubTags.map(t => `<span class="meta-tag">${escapeHtml(t)}</span>`).join('')}
         </div>
       </div>
-    `).join('');
+    `;
+    }).join('');
 
     initSpotlightCards();
     observeReveals(container);
@@ -1387,6 +1392,10 @@
       if (Array.isArray(localJson.skills) && localJson.skills.length > 0 && localJson.skills[0].category === 'Systems & Core CS' && !localJson._skillsMigrated) {
         localJson.skills = FALLBACK_PROFILE.skills;
         localJson._skillsMigrated = true;
+        try { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(localJson)); } catch (e) {}
+      }
+      if (Array.isArray(localJson.publications) && localJson.publications.length > 0 && (localJson.publications[0].title || '').startsWith('Optimizing Consensus')) {
+        localJson.publications = FALLBACK_PROFILE.publications;
         try { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(localJson)); } catch (e) {}
       }
       renderAllData(localJson);

@@ -182,6 +182,7 @@
       "title": "CUDA GPU Tensor Acceleration Engine",
       "category": "AI / HPC",
       "description": "Custom GPU kernels in CUDA utilizing shared memory tiling and warp-level primitives to accelerate large-scale matrix operations, achieving 3.8x speedup over standard baseline CPU executions.",
+      "abstract": "",
       "tags": [
         "CUDA",
         "C++",
@@ -189,10 +190,14 @@
         "GPU Optimization",
         "HPC"
       ],
-      "image": "image/research.jpg",
       "liveUrl": "https://github.com",
       "githubUrl": "https://github.com",
-      "featured": true
+      "image": "image/research.jpg",
+      "videoUrl": "",
+      "result": "",
+      "resultImages": [],
+      "showSource": false,
+      "featured": false
     },
     {
       "id": "proj-3",

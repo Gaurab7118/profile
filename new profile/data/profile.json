@@ -212,79 +212,6 @@
       "githubUrl": "",
       "showSource": false,
       "featured": true
-    },
-    {
-      "id": "proj-1",
-      "title": "Distributed Fault-Tolerant Key-Value Store",
-      "category": "Systems",
-      "description": "High-throughput distributed storage engine engineered in C++20 implementing the Raft consensus algorithm with leader election, log compaction, snapshotting, and write-ahead logging.",
-      "tags": [
-        "C++20",
-        "Raft Consensus",
-        "gRPC",
-        "Multi-Threading",
-        "Distributed Systems"
-      ],
-      "image": "image/research.jpg",
-      "liveUrl": "https://github.com",
-      "githubUrl": "https://github.com",
-      "featured": true
-    },
-    {
-      "id": "proj-2",
-      "title": "CUDA GPU Tensor Acceleration Engine",
-      "category": "AI / HPC",
-      "description": "Custom GPU kernels in CUDA utilizing shared memory tiling and warp-level primitives to accelerate large-scale matrix operations, achieving 3.8x speedup over standard baseline CPU executions.",
-      "abstract": "",
-      "tags": [
-        "CUDA",
-        "C++",
-        "PyTorch C++ API",
-        "GPU Optimization",
-        "HPC"
-      ],
-      "liveUrl": "https://github.com",
-      "githubUrl": "https://github.com",
-      "image": "image/research.jpg",
-      "videoUrl": "",
-      "result": "",
-      "resultImages": [],
-      "showSource": false,
-      "featured": false
-    },
-    {
-      "id": "proj-3",
-      "title": "Custom Linux Kernel CPU Scheduler",
-      "category": "Systems",
-      "description": "Engineered a multi-level priority CPU scheduler inside the Linux Kernel (v5.15) with automated starvation prevention, dynamic task weighting, and eBPF tracing.",
-      "tags": [
-        "C",
-        "Linux Kernel",
-        "Operating Systems",
-        "Kernel Modules",
-        "eBPF"
-      ],
-      "image": "image/research.jpg",
-      "liveUrl": "https://github.com",
-      "githubUrl": "https://github.com",
-      "featured": true
-    },
-    {
-      "id": "proj-4",
-      "title": "Parallel Graph Analytics Engine with OpenMP",
-      "category": "Algorithms",
-      "description": "High-performance multi-threaded graph analytics pipeline computing PageRank and Betweenness Centrality on graphs with 10M+ edges in under 4 seconds.",
-      "tags": [
-        "Modern C++",
-        "OpenMP",
-        "SIMD",
-        "Graph Algorithms",
-        "Data Structures"
-      ],
-      "image": "image/research.jpg",
-      "liveUrl": "https://github.com",
-      "githubUrl": "https://github.com",
-      "featured": false
     }
   ],
   "experiences": [
@@ -349,5 +276,5 @@
       "result": "• FusionEffNetCNN (3-Class Fusion): 91% accuracy (top performer, balanced F1-score with early stopping and L2 weight decay)\n• DenseNet121 (3-Class CNN): 90% accuracy (94% recall on Normal class)\n• ResNet50 + Biomarker Branch (3-Class CNN): 89% accuracy\n• Swin Transformer (Hierarchical): 88% weighted accuracy | ViT: 87% weighted accuracy\n• Grad-CAM heatmaps validated accurate tumor localization for clinical interpretability."
     }
   ],
-  "_updatedAt": 1797494284419
+  "_updatedAt": 1797495601742
 }

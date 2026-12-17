@@ -161,6 +161,59 @@
   ],
   "projects": [
     {
+      "id": "proj-edge-har",
+      "title": "Edge Computing Human Activity Recognition Pipeline",
+      "category": "AI / HPC",
+      "description": "Edge computing human activity recognition pipeline combining 1D MobileNet feature extraction with local Small Language Model (SLM) inference.",
+      "abstract": "• Implemented an edge computing human activity recognition pipeline combining 1D MobileNet feature extraction.\n• Integrated local Small Language Model (SLM) inference for advanced timeline analysis of sensor data (Sept 2026).",
+      "tags": [
+        "Python",
+        "PyTorch",
+        "Small Language Models (SLM)",
+        "MobileNet"
+      ],
+      "image": "image/research.jpg",
+      "liveUrl": "",
+      "githubUrl": "",
+      "showSource": false,
+      "featured": true
+    },
+    {
+      "id": "proj-med-cls",
+      "title": "Medical Image Classification Research",
+      "category": "AI / HPC",
+      "description": "Comparative research and performance evaluation of ViT, Swin Transformer, ResNet50, DenseNet121, and custom fusion models for medical image diagnosis.",
+      "abstract": "• Conducted comprehensive research and performance comparisons of deep learning architectures for medical image diagnosis.\n• Evaluated Vision Transformers, Swin Transformers, ResNet50, DenseNet121, and custom fusion models.\n• Authored literature reviews, methodology outlines, and prepared formal documentation (April 2026).",
+      "tags": [
+        "Vision Transformers",
+        "Swin Transformers",
+        "ResNet50",
+        "DenseNet121"
+      ],
+      "image": "image/banner.jpg",
+      "liveUrl": "",
+      "githubUrl": "",
+      "showSource": false,
+      "featured": true
+    },
+    {
+      "id": "proj-ayurvedic-herb",
+      "title": "Ayurvedic Herb Detection System",
+      "category": "AI / HPC",
+      "description": "Machine learning framework for Ayurvedic herb identification utilizing the MobileNet architecture and structured identification workflows.",
+      "abstract": "• Developed a machine learning framework for Ayurvedic herb identification utilizing the MobileNet architecture.\n• Outlined project requirements, context diagrams, and documentation for robust identification workflows.\n• Collaborated jointly with college classmates and junior students on project implementations (Late 2025 – Early 2026).",
+      "tags": [
+        "Machine Learning",
+        "MobileNet",
+        "Computer Vision"
+      ],
+      "image": "image/research.jpg",
+      "liveUrl": "",
+      "githubUrl": "",
+      "showSource": false,
+      "featured": true
+    },
+    {
       "id": "proj-1",
       "title": "Distributed Fault-Tolerant Key-Value Store",
       "category": "Systems",
@@ -304,5 +357,5 @@
       "result": "• FusionEffNetCNN (3-Class Fusion): 91% accuracy (top performer, balanced F1-score with early stopping and L2 weight decay)\n• DenseNet121 (3-Class CNN): 90% accuracy (94% recall on Normal class)\n• ResNet50 + Biomarker Branch (3-Class CNN): 89% accuracy\n• Swin Transformer (Hierarchical): 88% weighted accuracy | ViT: 87% weighted accuracy\n• Grad-CAM heatmaps validated accurate tumor localization for clinical interpretability."
     }
   ],
-  "_updatedAt": 1797491497000
+  "_updatedAt": 1797494116000
 }

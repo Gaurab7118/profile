@@ -161,6 +161,59 @@
   ],
   "projects": [
     {
+      "id": "proj-edge-har",
+      "title": "Edge Computing Human Activity Recognition Pipeline",
+      "category": "AI / HPC",
+      "description": "Edge computing human activity recognition pipeline combining 1D MobileNet feature extraction with local Small Language Model (SLM) inference.",
+      "abstract": "• Implemented an edge computing human activity recognition pipeline combining 1D MobileNet feature extraction.\n• Integrated local Small Language Model (SLM) inference for advanced timeline analysis of sensor data (Sept 2026).",
+      "tags": [
+        "Python",
+        "PyTorch",
+        "Small Language Models (SLM)",
+        "MobileNet"
+      ],
+      "image": "image/research.jpg",
+      "liveUrl": "",
+      "githubUrl": "",
+      "showSource": false,
+      "featured": true
+    },
+    {
+      "id": "proj-med-cls",
+      "title": "Medical Image Classification Research",
+      "category": "AI / HPC",
+      "description": "Comparative research and performance evaluation of ViT, Swin Transformer, ResNet50, DenseNet121, and custom fusion models for medical image diagnosis.",
+      "abstract": "• Conducted comprehensive research and performance comparisons of deep learning architectures for medical image diagnosis.\n• Evaluated Vision Transformers, Swin Transformers, ResNet50, DenseNet121, and custom fusion models.\n• Authored literature reviews, methodology outlines, and prepared formal documentation (April 2026).",
+      "tags": [
+        "Vision Transformers",
+        "Swin Transformers",
+        "ResNet50",
+        "DenseNet121"
+      ],
+      "image": "image/banner.jpg",
+      "liveUrl": "",
+      "githubUrl": "",
+      "showSource": false,
+      "featured": true
+    },
+    {
+      "id": "proj-ayurvedic-herb",
+      "title": "Ayurvedic Herb Detection System",
+      "category": "AI / HPC",
+      "description": "Machine learning framework for Ayurvedic herb identification utilizing the MobileNet architecture and structured identification workflows.",
+      "abstract": "• Developed a machine learning framework for Ayurvedic herb identification utilizing the MobileNet architecture.\n• Outlined project requirements, context diagrams, and documentation for robust identification workflows.\n• Collaborated jointly with college classmates and junior students on project implementations (Late 2025 – Early 2026).",
+      "tags": [
+        "Machine Learning",
+        "MobileNet",
+        "Computer Vision"
+      ],
+      "image": "image/research.jpg",
+      "liveUrl": "",
+      "githubUrl": "",
+      "showSource": false,
+      "featured": true
+    },
+    {
       "id": "proj-1",
       "title": "Distributed Fault-Tolerant Key-Value Store",
       "category": "Systems",
@@ -236,10 +289,18 @@
   ],
   "experiences": [
     {
+      "id": "exp-1",
+      "role": "Graduate Teaching Assistant (TA)",
+      "company": "Department of Computer Science & Engineering, IIT Kharagpur",
+      "period": "2024 — Present",
+      "location": "Kharagpur, India",
+      "description": "Mentoring undergraduate students in Algorithms and Operating Systems laboratory sessions, designing coding assessments, and evaluating system programming assignments."
+    },
+    {
       "id": "exp-2",
       "role": "M.Tech Systems Researcher",
       "company": "Dept. of CSE, Indian Institute of Technology, Kharagpur",
-      "period": "2026 — Present",
+      "period": "2024 — Present",
       "location": "Kharagpur, India",
       "description": "Conducting master's research focusing on scalable systems, distributed computation, consensus optimization, and applied machine learning models."
     }
@@ -249,7 +310,7 @@
       "id": "edu-1",
       "degree": "Master of Technology (M.Tech) in Computer Science & Engineering",
       "institution": "Indian Institute of Technology, Kharagpur (IIT KGP)",
-      "period": "2026 — 2028 (Expected)",
+      "period": "2024 — 2026 (Expected)",
       "location": "Kharagpur, West Bengal",
       "description": "Department of Computer Science & Engineering. Core Coursework: Advanced Algorithms, Distributed Systems, High Performance Computer Architecture, Deep Learning."
     },
@@ -257,7 +318,7 @@
       "id": "edu-2",
       "degree": "Bachelor of Technology (B.Tech) in Computer Science & Engineering",
       "institution": "Swami Vivekananda Institute of Science and Technology",
-      "period": "2022 — 2026",
+      "period": "2020 — 2024",
       "location": "India",
       "description": "Graduated with First Class with Distinction. Strong foundation in Data Structures, Algorithms, Computer Architecture, Mathematics, and Database Systems. Qualified GATE CS with top rank."
     }
@@ -277,21 +338,14 @@
   "showPublications": true,
   "publications": [
     {
-<<<<<<< HEAD
       "id": "pub-1",
       "title": "Interpretable 3-Class Histopathology Classification: A Study to the Novel Dual-Branch Fusion Architecture (FusionEffNetCNN) for Breast Cancer",
       "authors": "Krishna Kumar Jha, Gaurab Samadder, Swagata Sinha, Prasanta Mazumder, Biplab Kanti Das, Laboni Nayak",
-=======
-      "id": "pub-1797491716789",
-      "title": "Interpretable 3-Class Histopathology Classification: A Study to the Novel Dual-Branch Fusion Architecture (FusionEffNetCNN) for Breast Cancer",
-      "authors": "Gaurab Samadder, Research Collaborators",
->>>>>>> cb3796ca7983ee73b21bebf9928af6e31a7df4a1
       "venue": "2026 IEEE International Conference on Big Data Analytics in Bioinformatics (DABCon)",
       "year": "2026",
       "type": "Conference Paper",
       "badge": "Published / IEEE DABCon 2026",
       "paperUrl": "",
-<<<<<<< HEAD
       "codeUrl": "",
       "tags": [
         "IEEE DABCon 2026",
@@ -299,16 +353,9 @@
         "Grad-CAM (XAI)",
         "Histopathology"
       ],
-=======
-      "codeUrl": "https://github.com",
->>>>>>> cb3796ca7983ee73b21bebf9928af6e31a7df4a1
       "abstract": "The automatic classification of histopathology images into Normal, Benign and Malignant is essential for speeding up cancer diagnosis. This study compares six deep learning architectures across two paradigms: two-stage hierarchical classification (ViT, Swin Transformer) and direct 3-class classification (ResNet50 with a clinical biomarker branch, DenseNet121, FusionCNNResNet, and FusionEffNetCNN). The proposed FusionEffNetCNN combines an EfficientNet-B0 global feature backbone with a custom local-texture CNN and Grad-CAM visual diagnostic heatmaps for clinical interpretability.",
       "result": "• FusionEffNetCNN (3-Class Fusion): 91% accuracy (top performer, balanced F1-score with early stopping and L2 weight decay)\n• DenseNet121 (3-Class CNN): 90% accuracy (94% recall on Normal class)\n• ResNet50 + Biomarker Branch (3-Class CNN): 89% accuracy\n• Swin Transformer (Hierarchical): 88% weighted accuracy | ViT: 87% weighted accuracy\n• Grad-CAM heatmaps validated accurate tumor localization for clinical interpretability."
     }
   ],
-<<<<<<< HEAD
-  "_updatedAt": 1797491497000
-=======
-  "_updatedAt": 1797492193888
->>>>>>> cb3796ca7983ee73b21bebf9928af6e31a7df4a1
+  "_updatedAt": 1797494116000
 }

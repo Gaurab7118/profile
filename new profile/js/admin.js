@@ -1112,6 +1112,11 @@ function populatePublicationsManager() {
             <input type="url" class="form-input" value="${escapeHtml(pub.codeUrl || '')}" data-pub-idx="${idx}" data-field="codeUrl" placeholder="https://github.com/..." />
           </div>
 
+          <div class="form-group" style="grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 10px;">
+            <input type="checkbox" id="pub-show-source-${idx}" data-pub-idx="${idx}" data-field="showSource" style="width: 18px; height: 18px;" ${pub.showSource !== false ? 'checked' : ''} />
+            <label for="pub-show-source-${idx}" class="form-label" style="cursor: pointer; margin: 0;">Show "Source Code" Button on Website</label>
+          </div>
+
           <div class="form-group" style="grid-column: 1 / -1;">
             <label class="form-label">Abstract / Summary Description</label>
             <textarea class="form-textarea" rows="3" data-pub-idx="${idx}" data-field="abstract" placeholder="Brief summary of research contribution, methodology, and empirical findings...">${escapeHtml(pub.abstract || '')}</textarea>
@@ -1126,23 +1131,18 @@ function populatePublicationsManager() {
     `).join('');
 
     container.querySelectorAll('[data-pub-idx]').forEach(input => {
-      input.addEventListener('input', (e) => {
+      const handlePubUpdate = (e) => {
         const idx = parseInt(e.target.getAttribute('data-pub-idx'), 10);
         const field = e.target.getAttribute('data-field');
         if (currentProfile.publications && currentProfile.publications[idx]) {
-          currentProfile.publications[idx][field] = e.target.value;
+          currentProfile.publications[idx][field] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
           triggerAutoSave();
         }
-      });
-      if (input.tagName === 'SELECT') {
-        input.addEventListener('change', (e) => {
-          const idx = parseInt(e.target.getAttribute('data-pub-idx'), 10);
-          const field = e.target.getAttribute('data-field');
-          if (currentProfile.publications && currentProfile.publications[idx]) {
-            currentProfile.publications[idx][field] = e.target.value;
-            triggerAutoSave();
-          }
-        });
+      };
+      if (input.type === 'checkbox' || input.tagName === 'SELECT') {
+        input.addEventListener('change', handlePubUpdate);
+      } else {
+        input.addEventListener('input', handlePubUpdate);
       }
     });
 

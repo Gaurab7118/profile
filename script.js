@@ -1049,7 +1049,7 @@
           </div>
         ` : ''}
         <div class="paper-footer-actions">
-          ${pub.codeUrl ? `<a href="${escapeHtml(pub.codeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">Source Code ↗</a>` : ''}
+          ${pub.showSource !== false && pub.codeUrl ? `<a href="${escapeHtml(pub.codeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">Source Code ↗</a>` : ''}
           ${pub.paperUrl ? `<a href="${escapeHtml(pub.paperUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">Read Paper ↗</a>` : ''}
           ${pubTags.map(t => `<span class="meta-tag">${escapeHtml(t)}</span>`).join('')}
         </div>
@@ -1338,7 +1338,7 @@
         if (tagsEl) tagsEl.innerHTML = '';
         if (actionsEl) {
           const btns = [];
-          if (pub.codeUrl) {
+          if (pub.showSource !== false && pub.codeUrl) {
             btns.push(`<a href="${escapeHtml(pub.codeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">Source Code ↗</a>`);
           }
           if (pub.paperUrl) {

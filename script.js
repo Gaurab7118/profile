@@ -1428,6 +1428,15 @@
         localJson.publications = FALLBACK_PROFILE.publications;
         try { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(localJson)); } catch (e) {}
       }
+      if (!localJson._cvProjectsAdded && Array.isArray(localJson.projects)) {
+        const cvIds = ['proj-edge-har', 'proj-med-cls', 'proj-ayurvedic-herb'];
+        const toAdd = FALLBACK_PROFILE.projects.filter(p => cvIds.includes(p.id) && !localJson.projects.some(ep => ep.id === p.id));
+        if (toAdd.length > 0) {
+          localJson.projects = [...toAdd, ...localJson.projects];
+        }
+        localJson._cvProjectsAdded = true;
+        try { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(localJson)); } catch (e) {}
+      }
       renderAllData(localJson);
     } else {
       renderAllData(FALLBACK_PROFILE);

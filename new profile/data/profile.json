@@ -289,18 +289,10 @@
   ],
   "experiences": [
     {
-      "id": "exp-1",
-      "role": "Graduate Teaching Assistant (TA)",
-      "company": "Department of Computer Science & Engineering, IIT Kharagpur",
-      "period": "2024 — Present",
-      "location": "Kharagpur, India",
-      "description": "Mentoring undergraduate students in Algorithms and Operating Systems laboratory sessions, designing coding assessments, and evaluating system programming assignments."
-    },
-    {
       "id": "exp-2",
       "role": "M.Tech Systems Researcher",
       "company": "Dept. of CSE, Indian Institute of Technology, Kharagpur",
-      "period": "2024 — Present",
+      "period": "2026 — Present",
       "location": "Kharagpur, India",
       "description": "Conducting master's research focusing on scalable systems, distributed computation, consensus optimization, and applied machine learning models."
     }
@@ -310,7 +302,7 @@
       "id": "edu-1",
       "degree": "Master of Technology (M.Tech) in Computer Science & Engineering",
       "institution": "Indian Institute of Technology, Kharagpur (IIT KGP)",
-      "period": "2024 — 2026 (Expected)",
+      "period": "2026 — 2028 (Expected)",
       "location": "Kharagpur, West Bengal",
       "description": "Department of Computer Science & Engineering. Core Coursework: Advanced Algorithms, Distributed Systems, High Performance Computer Architecture, Deep Learning."
     },
@@ -318,7 +310,7 @@
       "id": "edu-2",
       "degree": "Bachelor of Technology (B.Tech) in Computer Science & Engineering",
       "institution": "Swami Vivekananda Institute of Science and Technology",
-      "period": "2020 — 2024",
+      "period": "2022 — 2026",
       "location": "India",
       "description": "Graduated with First Class with Distinction. Strong foundation in Data Structures, Algorithms, Computer Architecture, Mathematics, and Database Systems. Qualified GATE CS with top rank."
     }
@@ -357,5 +349,5 @@
       "result": "• FusionEffNetCNN (3-Class Fusion): 91% accuracy (top performer, balanced F1-score with early stopping and L2 weight decay)\n• DenseNet121 (3-Class CNN): 90% accuracy (94% recall on Normal class)\n• ResNet50 + Biomarker Branch (3-Class CNN): 89% accuracy\n• Swin Transformer (Hierarchical): 88% weighted accuracy | ViT: 87% weighted accuracy\n• Grad-CAM heatmaps validated accurate tumor localization for clinical interpretability."
     }
   ],
-  "_updatedAt": 1797494116000
+  "_updatedAt": 1797494284419
 }

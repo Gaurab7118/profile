@@ -813,9 +813,25 @@
       renderSkills(data.skills);
     }
 
-    // Projects
-    if (Array.isArray(data.projects) && data.projects.length > 0) {
-      renderProjects(data.projects);
+    // Projects & dynamic project count
+    if (Array.isArray(data.projects)) {
+      const projCountEl = document.getElementById('projectCountNum');
+      if (projCountEl) {
+        projCountEl.setAttribute('data-target', String(data.projects.length));
+        projCountEl.textContent = String(data.projects.length);
+      }
+      if (data.projects.length > 0) {
+        renderProjects(data.projects);
+      }
+    }
+
+    // Publications & dynamic publication count
+    if (Array.isArray(data.publications)) {
+      const pubCountEl = document.getElementById('pubCountNum');
+      if (pubCountEl) {
+        pubCountEl.setAttribute('data-target', String(data.publications.length));
+        pubCountEl.textContent = String(data.publications.length);
+      }
     }
 
     // Publications (Honoring Show/Hide Toggle)

@@ -813,14 +813,20 @@
       renderSkills(data.skills);
     }
 
-    // Projects & dynamic project count
+    // Projects & dynamic project count ((N-1)+ when N > 1)
     if (Array.isArray(data.projects)) {
+      const count = data.projects.length;
+      const displayNum = count > 1 ? count - 1 : count;
       const projCountEl = document.getElementById('projectCountNum');
+      const projSuffixEl = document.getElementById('projectCountSuffix');
       if (projCountEl) {
-        projCountEl.setAttribute('data-target', String(data.projects.length));
-        projCountEl.textContent = String(data.projects.length);
+        projCountEl.setAttribute('data-target', String(displayNum));
+        projCountEl.textContent = String(displayNum);
       }
-      if (data.projects.length > 0) {
+      if (projSuffixEl) {
+        projSuffixEl.style.display = count > 1 ? '' : 'none';
+      }
+      if (count > 0) {
         renderProjects(data.projects);
       }
     }
